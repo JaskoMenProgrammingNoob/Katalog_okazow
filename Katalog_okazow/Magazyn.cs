@@ -91,6 +91,11 @@ namespace Katalog_okazow
             
         }
 
+        public void WczytajStan()
+        {
+            File.ReadAllText("Katalog_okazów.txt");
+        }
+
         //Klasa pomocnicza
         public static class Wejscie
         { 

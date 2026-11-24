@@ -37,6 +37,7 @@ class Program
                     magazyn.ZapiszStan();
                     break;
                 case 5:
+                    magazyn.WczytajStan();
                     break;
                 case 6:
                     menu = false;
