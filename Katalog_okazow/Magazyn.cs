@@ -145,3 +145,4 @@ namespace Katalog_okazow
 
     }
 }
+//Umieszczam plik png z rozpiską jak do tego podszedłem
