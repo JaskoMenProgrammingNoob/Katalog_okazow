@@ -9,8 +9,8 @@ namespace Katalog_okazow
     public class Magazyn
     {
         public List<Okaz> Okazy { get; set; } = [];
-        
-        public  Okaz DodajOkaz()
+
+        public Okaz DodajOkaz()
         {
             Console.WriteLine("Podaj nazwę: ");
             string nazwa = Console.ReadLine();
@@ -26,32 +26,33 @@ namespace Katalog_okazow
             string pochodzenie = Console.ReadLine();
             bool dostepnosc = true;
             Console.WriteLine("Czy okaz jest na stanie magazynowym? tak/nie");
-             string decyzja = Console.ReadLine();
-             if(decyzja == "tak")
-             {
+            string decyzja = Console.ReadLine();
+            if (decyzja == "tak")
+            {
                 dostepnosc = true;
-                
-             } else if (decyzja == "nie")
+
+            }
+            else if (decyzja == "nie")
             {
                 dostepnosc = false;
             }
             Okaz okaz = new Okaz(nazwa, wymiarDlugosc, wymiarSzerokosc, cena, era, pochodzenie, dostepnosc);
-            
+
             Okazy.Add(okaz);
-           
-           
-            
+
+
+
             return okaz;
-            
+
         }
-            
-            
-            public List<Okaz> WyswietlOkaz()
+
+
+        public List<Okaz> WyswietlOkaz()
         {
             Console.WriteLine("=====LISTA OKAZÓW======");
-            for(int i = 0; i < Okazy.Count; i++)
+            for (int i = 0; i < Okazy.Count; i++)
             {
-                
+
                 Console.WriteLine($"Okaz nr. {i + 1}");
                 Console.WriteLine($"Nazwa: {Okazy[i].Nazwa}");
                 Console.WriteLine($"Długość: {Okazy[i].WymiarDlugosc}");
@@ -59,19 +60,20 @@ namespace Katalog_okazow
                 Console.WriteLine($"Cena: {Okazy[i].Cena}");
                 Console.WriteLine($"Era: {Okazy[i].Era}");
                 Console.WriteLine($"Pochdzenie: {Okazy[i].Pochodzenie}");
-                Console.WriteLine($"W magazynie: {(Okazy[i].Dostepnosc ? "tak" : "nie" )}");
+                Console.WriteLine($"W magazynie: {(Okazy[i].Dostepnosc ? "tak" : "nie")}");
                 Console.WriteLine();
 
             }
+            
             return Okazy;
         }
-            
-            public List<Okaz> UsunOkaz()
+
+        public List<Okaz> UsunOkaz()
         {
             Console.WriteLine("Wybierz z listy okaz, który chcesz usunąć (wprowadź odpowiedni numer): ");
             int i = Wejscie.WczytajLiczbe("Podaj numer okazu do usunięcia: ", 1, Okazy.Count);
             Okaz wybor = Okazy[i - 1];
-            
+
             Okazy.RemoveAt(i - 1);
 
             return Okazy;
@@ -80,25 +82,52 @@ namespace Katalog_okazow
         public void ZapiszStan()
         {
             string zapisz = "";
-            foreach(Okaz o in Okazy)
+            foreach (Okaz o in Okazy)
             {
-                zapisz += $"{o.Nazwa};{o.WymiarDlugosc};{o.WymiarSzerokosc};{o.Cena:F2};{o.Era};{o.Pochodzenie};{o.Dostepnosc}\n";
-                
+                zapisz += $"{o.Nazwa};" +
+                    $"{o.WymiarDlugosc};" +
+                    $"{o.WymiarSzerokosc};" +
+                    $"{o.Cena:F2};{o.Era};" +
+                    $"{o.Pochodzenie};" +
+                    $"{o.Dostepnosc}\n";
+                    
+
             }
             File.WriteAllText("Katalog_okazów.txt", zapisz);
-            
-                 
-            
+
+
+
         }
 
         public void WczytajStan()
         {
-            File.ReadAllText("Katalog_okazów.txt");
+            Okazy.Clear();
+            if (File.Exists("Katalog_okazów.txt"))
+            {
+                foreach (string l in File.ReadAllLines("Katalog_okazów.txt"))
+                {
+                    string[] d = l.Split(';'); string nazwa = d[0];
+                    int wymiarDlugosc = int.Parse(d[1]);
+                    int wymiarSzerokosc = int.Parse(d[2]);
+                    double cena = double.Parse(d[3]);
+                    string era = d[4];
+                    string pochodzenie = d[5];
+                    bool dostepnosc = bool.Parse(d[6]);
+                    Okaz okaz = new Okaz(nazwa, wymiarDlugosc, wymiarSzerokosc, cena, era, pochodzenie, dostepnosc);
+                    Okazy.Add(okaz);
+                }
+            }
+                  
+                
+                 
+                    
+
+            
         }
 
         //Klasa pomocnicza
         public static class Wejscie
-        { 
+        {
             public static int WczytajLiczbe(string pytanie, int min, int max)
             {
                 while (true)
